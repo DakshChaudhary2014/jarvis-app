@@ -1,0 +1,194 @@
+Daksh, [1/30/2026 8:54 PM]
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JARVIS Project Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #0a0f1f, #02040a);
+      font-family: Arial, sans-serif;
+      color: #aeefff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00e5ff;
+      text-shadow: 0 0 10px #00e5ff;
+      letter-spacing: 2px;
+      margin-top: 15px;
+    }
+
+    .search-box {
+      text-align: center;
+      margin: 20px;
+    }
+
+    input {
+      padding: 12px;
+      width: 60%;
+      max-width: 350px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid #00e5ff;
+      color: #aeefff;
+      outline: none;
+      box-shadow: 0 0 10px #00e5ff44;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: transparent;
+      border: 1px solid #00e5ff;
+      color: #00e5ff;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00e5ff66;
+      margin-left: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      padding: 15px;
+    }
+
+    @media (min-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(0, 20, 40, 0.25);
+      border: 1px solid #00e5ff55;
+      border-radius: 10px;
+      padding: 15px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px #00e5ff33 inset, 0 0 15px #00e5ff22;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: 0.4s;
+    }
+
+    .panel.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    h2 {
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff;
+      border-bottom: 1px solid #00e5ff33;
+      padding-bottom: 5px;
+      margin-top: 0;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .diagram {
+      width: 100%;
+      height: 180px;
+      border: 1px dashed #00e5ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00e5ff88;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JARVIS PROJECT LAB</h1>
+
+<div class="search-box">
+  <input id="projectInput" placeholder="Enter project (example: bluetooth rc car)">
+  <button onclick="loadProject()">Analyze</button>
+</div>
+
+<div class="grid">
+  <div class="panel" id="partsPanel">
+    <h2>Parts</h2>
+    <ul id="parts"></ul>
+  </div>
+
+  <div class="panel" id="diagramPanel">
+    <h2>Diagram</h2>
+    <div class="diagram">Wiring diagram will appear here</div>
+  </div>
+
+  <div class="panel" id="stepsPanel">
+    <h2>Steps</h2>
+    <ol id="steps"></ol>
+  </div>
+
+  <div class="panel" id="troublePanel">
+    <h2>Troubleshooting</h2>
+    <ul id="trouble"></ul>
+  </div>
+</div>
+
+<script>
+const projects = {
+  "bluetooth rc car": {
+    parts: [
+      "Arduino Nano",
+      "HC-05 Bluetooth module",
+      "L298N motor driver",
+      "2 DC motors",
+      "18650 battery pack",
+      "Jumper wires",
+      "RC car chassis"
+    ],
+    steps: [
+      "Mount motors on the chassis",
+      "Connect motors to L298N outputs",
+      "Connect L298N IN pins to Arduino digital pins",
+      "Power the motor driver with battery",
+      "Connect HC-05 TX/RX to Arduino RX/TX",
+      "Upload Bluetooth control code to Arduino"
+    ],
+    troubleshooting: [
+      "If motors don’t spin, check motor driver power and ground",
+      "If Bluetooth doesn’t connect, swap TX and RX wires",
+      "If Arduino restarts, battery voltage may be too low",
+      "If motors spin slowly, use higher current battery"
+    ]
+  }
+};
+
+function loadProject() {
+  const name = document.getElementById("projectInput").value.toLowerCase().trim();
+  const data = projects[name];
+  if (!data) {
+    alert("Project not found. Try: bluetooth rc car");
+    return;
+  }
+
+  setList("parts", data.parts);
+  setList("steps", data.steps, true);
+  setList("trouble", data.troubleshooting);
+
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.add("show");
+  });
+}
+
+Daksh, [1/30/2026 8:54 PM]
+function setList(id, items, ordered=false) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  items.forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    el.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
